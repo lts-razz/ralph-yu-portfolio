@@ -2,29 +2,49 @@
 import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import PageSection from "../components/PageSection.astro";
-import EntryRow from "../components/EntryRow.astro";
-import { freelanceGraphics, freelanceIdentity, freelanceIntro, freelanceServices } from "../data/freelance";
+import Shot from "../components/Shot.astro";
+import { publicImageSize } from "../lib/image-size";
+import {
+  freelanceBanner,
+  freelanceGraphics,
+  freelanceIdentity,
+  freelanceIntro,
+  freelanceServices,
+  serviceMasterlists,
+} from "../data/freelance";
+
+const logo = freelanceIdentity.logo;
+const logoSize = publicImageSize(logo.src);
 ---
 
 <Layout
   title="Freelance Business | Ralph Jerome T. Yu"
   description="Di Ba I.T Ka, the freelance computer services business of Ralph Jerome T. Yu: computer and laptop repair, upgrades, technical support and digital camera sensor cleaning."
 >
-  <div class="mx-auto max-w-6xl px-[var(--space-page-x)] sm:px-6 lg:px-8">
-    <PageHeader
-      marker="Freelance business"
-      title="Di Ba I.T Ka."
-      intro={freelanceIntro}
-      jumps={[
-        { href: "#identity", label: "01 / Identity" },
-        { href: "#services", label: "02 / Services" },
-        { href: "#graphics", label: "03 / Graphics" },
-        { href: "#facebook", label: "04 / Facebook" },
-      ]}
-    />
+  <PageHeader
+    title="Di Ba I.T Ka."
+    intro={freelanceIntro}
+    jumps={[
+      { href: "#identity", label: "Identity" },
+      { href: "#services", label: "Services" },
+      { href: "#graphics", label: "Graphics" },
+      { href: "#facebook", label: "Facebook" },
+    ]}
+    media={{ shot: freelanceBanner, ratio: "4 / 3", position: "left center" }}
+  />
 
-    <PageSection id="identity" marker="01 / Identity" title={freelanceIdentity.descriptor}>
-      <dl class="detail-list max-w-3xl">
+  <PageSection id="identity" first title={freelanceIdentity.descriptor}>
+    <div class="identity">
+      <img
+        class="identity__logo"
+        src={encodeURI(logo.src)}
+        alt={logo.alt}
+        width={logoSize?.width}
+        height={logoSize?.height}
+        loading="lazy"
+        decoding="async"
+      />
+      <dl class="facts">
         <div>
           <dt>Business</dt>
           <dd>{freelanceIdentity.name}</dd>
@@ -34,51 +54,54 @@ import { freelanceGraphics, freelanceIdentity, freelanceIntro, freelanceServices
           <dd>{freelanceIdentity.summary}</dd>
         </div>
       </dl>
-    </PageSection>
+    </div>
+  </PageSection>
 
-    <PageSection
-      id="services"
-      marker="02 / Services"
-      title="Support, repairs, upgrades and builds."
-      intro="Pricing is not listed here; ask through the Facebook Page."
-    >
-      <div>
-        {
-          freelanceServices.map((service, index) => (
-            <EntryRow
-              eyebrow={String(index + 1).padStart(2, "0")}
-              title={service.title}
-              summary={service.items}
-            />
-          ))
-        }
-      </div>
-    </PageSection>
+  <PageSection
+    id="services"
+    title="Support, repairs, upgrades and builds."
+    intro="What the business covers, and its service masterlist. Select a masterlist to open it full size."
+  >
+    <dl class="ledger">
+      {
+        freelanceServices.map((service) => (
+          <div>
+            <dt>{service.title}</dt>
+            <dd>{service.items}</dd>
+          </div>
+        ))
+      }
+    </dl>
 
-    <PageSection
-      id="graphics"
-      marker="03 / Graphics"
-      title="Posters and placards."
-      intro="Promotional graphics made for the business."
-    >
-      <div>
-        {freelanceGraphics.map((graphic) => <EntryRow title={graphic.title} summary={graphic.summary} image={graphic.image} />)}
-      </div>
-    </PageSection>
+    <div class="shots mt-10">
+      {serviceMasterlists.map((shot) => <Shot shot={shot} />)}
+    </div>
+  </PageSection>
 
-    <PageSection id="facebook" marker="04 / Facebook" title="Message the Page.">
-      <p class="max-w-2xl text-base leading-8 text-[var(--color-text-secondary)] sm:text-lg sm:leading-9">
-        Inquiries, bookings and updates go through the Di Ba I.T Ka Facebook Page.
-      </p>
+  <PageSection
+    id="graphics"
+    title="Posters and placards."
+    intro="Promotional graphics made for the business. Select one to open it full size."
+  >
+    <div class="masonry">
+      {freelanceGraphics.map((shot) => <Shot shot={shot} />)}
+    </div>
+  </PageSection>
+
+  <PageSection id="facebook" title="Message the Page.">
+    <p class="max-w-xl text-[var(--text-2)]">
+      Inquiries, bookings and updates go through the Di Ba I.T Ka Facebook Page.
+    </p>
+    <p class="mt-6">
       <a
         href={freelanceIdentity.facebookUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Visit the Di Ba I.T Ka Facebook page in a new tab"
-        class="mt-6 inline-flex min-h-11 items-center justify-center rounded-md bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-[var(--color-accent-foreground)] transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+        class="btn btn--solid"
       >
         {freelanceIdentity.facebookLabel}
       </a>
-    </PageSection>
-  </div>
+    </p>
+  </PageSection>
 </Layout>

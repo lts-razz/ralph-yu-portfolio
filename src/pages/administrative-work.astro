@@ -3,32 +3,39 @@ import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import PageSection from "../components/PageSection.astro";
 import EntryRow from "../components/EntryRow.astro";
-import { adminDisclaimer, adminFolderUrl, adminIntro, adminSamples, adminScenario } from "../data/admin-work";
+import Shot from "../components/Shot.astro";
+import {
+  adminBrief,
+  adminDisclaimer,
+  adminFolderUrl,
+  adminIntro,
+  adminSamples,
+  adminScenario,
+} from "../data/admin-work";
+
+const heroShot = adminSamples[3].shots[0];
 ---
 
 <Layout
   title="Administrative Work Samples | Ralph Jerome T. Yu"
   description="Simulated virtual assistant and administrative work samples by Ralph Jerome T. Yu: email and calendar, research, reporting, task tracking and travel coordination."
 >
-  <div class="mx-auto max-w-6xl px-[var(--space-page-x)] sm:px-6 lg:px-8">
-    <PageHeader
-      marker="Administrative work samples"
-      title="Organized, documented, easy to review."
-      intro={adminIntro}
-      jumps={[
-        { href: "#scenario", label: "01 / Scenario" },
-        { href: "#samples", label: "02 / Samples" },
-        { href: "#folder", label: "03 / Open the folder" },
-      ]}
-    />
+  <PageHeader
+    title="Organized, documented, easy to review."
+    intro={adminIntro}
+    jumps={[
+      { href: "#scenario", label: "Scenario" },
+      { href: "#samples", label: "Samples" },
+      { href: "#folder", label: "Open the folder" },
+    ]}
+    media={{ shot: heroShot, ratio: "4 / 3", position: "top left" }}
+  />
 
-    <PageSection id="scenario" marker="01 / Scenario" title="One simulated client.">
-      <p
-        class="max-w-2xl border-l-2 border-[var(--color-accent)] pl-4 text-base font-semibold leading-8 text-[var(--color-text-primary)] sm:text-lg"
-      >
-        {adminDisclaimer}
-      </p>
-      <dl class="detail-list mt-8 max-w-3xl">
+  <PageSection id="scenario" first title="One simulated client.">
+    <p class="note font-semibold">{adminDisclaimer}</p>
+
+    <div class="mt-10 grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,16rem)] md:gap-12">
+      <dl class="facts self-start">
         <div>
           <dt>Client</dt>
           <dd>{adminScenario.client}</dd>
@@ -42,41 +49,42 @@ import { adminDisclaimer, adminFolderUrl, adminIntro, adminSamples, adminScenari
           <dd>{adminScenario.tools}</dd>
         </div>
       </dl>
-    </PageSection>
+      <Shot shot={adminBrief} />
+    </div>
+  </PageSection>
 
-    <PageSection
-      id="samples"
-      marker="02 / Samples"
-      title="Seven areas of administrative support."
-      intro="Each area has working files in Google Drive. The files listed are the samples in that area."
-    >
-      <div>
-        {
-          adminSamples.map((sample) => (
-            <EntryRow
-              eyebrow={sample.number}
-              title={sample.title}
-              summary={sample.summary}
-              details={[{ label: "Sample files", value: sample.files }]}
-            />
-          ))
-        }
-      </div>
-    </PageSection>
+  <PageSection
+    id="samples"
+    title="Seven areas of administrative support."
+    intro="Each area has working files in Google Drive. The folder numbers match the Drive folder. Select a sample to open it full size."
+  >
+    {
+      adminSamples.map((sample) => (
+        <EntryRow
+          label={`Folder ${sample.folder}`}
+          title={sample.title}
+          summary={sample.summary}
+          details={[{ label: "Sample files", value: sample.files }]}
+          shots={sample.shots}
+        />
+      ))
+    }
+  </PageSection>
 
-    <PageSection id="folder" marker="03 / Open the folder" title="See the files themselves.">
-      <p class="max-w-2xl text-base leading-8 text-[var(--color-text-secondary)] sm:text-lg sm:leading-9">
-        The samples are kept in a Google Drive folder that anyone with the link can open. All content in it is fictional.
-      </p>
+  <PageSection id="folder" title="See the files themselves.">
+    <p class="max-w-xl text-[var(--text-2)]">
+      The samples are kept in a Google Drive folder that anyone with the link can open. All content in it is fictional.
+    </p>
+    <p class="mt-6">
       <a
         href={adminFolderUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Open the administrative work samples folder in Google Drive in a new tab"
-        class="mt-6 inline-flex min-h-11 items-center justify-center rounded-md bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-[var(--color-accent-foreground)] transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+        class="btn btn--solid"
       >
         Open sample folder
       </a>
-    </PageSection>
-  </div>
+    </p>
+  </PageSection>
 </Layout>

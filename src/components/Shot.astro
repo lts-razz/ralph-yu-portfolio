@@ -1,0 +1,25 @@
+---
+import type { Shot } from "../data/shots";
+import { publicImageSize } from "../lib/image-size";
+
+interface Props {
+  shot: Shot;
+}
+
+const { shot } = Astro.props;
+const src = encodeURI(shot.src);
+const size = publicImageSize(shot.src);
+---
+
+<figure class:list={["shot", { "shot--natural": shot.natural, "shot--lead": shot.lead }]}>
+  <a
+    class="shot__link"
+    href={src}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={`Open full size in a new tab: ${shot.caption}`}
+  >
+    <img src={src} alt={shot.alt} width={size?.width} height={size?.height} loading="lazy" decoding="async" />
+  </a>
+  <figcaption>{shot.caption}</figcaption>
+</figure>

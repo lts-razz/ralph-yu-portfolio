@@ -1,42 +1,53 @@
 ---
+import Shot from "./Shot.astro";
+import type { Shot as ShotData } from "../data/shots";
+
 interface Detail {
   label: string;
   value: string;
 }
 
+interface EntryLink {
+  label: string;
+  href: string;
+  ariaLabel: string;
+}
+
 interface Props {
-  eyebrow?: string;
+  label?: string;
   title: string;
   summary: string;
   details?: Detail[];
-  image?: {
-    src: string;
-    alt: string;
-    width: number;
-    height: number;
-  };
+  shots?: ShotData[];
+  links?: EntryLink[];
 }
 
-const { eyebrow, title, summary, details = [], image } = Astro.props;
+const { label, title, summary, details = [], shots = [], links = [] } = Astro.props;
 ---
 
-<article class="entry-row">
+<article class:list={["entry", { "entry--split": details.length > 0 }]}>
   <div class="min-w-0">
-    {eyebrow && <p class="font-mono text-xs font-semibold leading-6 tracking-[0.08em] text-[var(--color-accent)]">{eyebrow}</p>}
-    <h3 class="mt-1 text-xl font-extrabold leading-snug tracking-normal text-[var(--color-text-primary)] sm:text-2xl">{title}</h3>
-    <p class="mt-3 text-base leading-8 text-[var(--color-text-secondary)]">{summary}</p>
+    {label && <p class="entry__label">{label}</p>}
+    <h3 class="entry__title">{title}</h3>
+    <p class="entry__summary">{summary}</p>
     {
-      image && (
-        <figure class="entry-row__media">
-          <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
-        </figure>
+      links.length > 0 && (
+        <ul class="entry__links">
+          {links.map((link) => (
+            <li>
+              <a class="link" href={link.href} target="_blank" rel="noopener noreferrer" aria-label={link.ariaLabel}>
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       )
     }
   </div>
 
   {
     details.length > 0 && (
-      <dl class="detail-list min-w-0">
+      <dl class="facts min-w-0 self-start">
         {details.map((detail) => (
           <div>
             <dt>{detail.label}</dt>
@@ -44,6 +55,16 @@ const { eyebrow, title, summary, details = [], image } = Astro.props;
           </div>
         ))}
       </dl>
+    )
+  }
+
+  {
+    shots.length > 0 && (
+      <div class="shots">
+        {shots.map((shot) => (
+          <Shot shot={shot} />
+        ))}
+      </div>
     )
   }
 </article>

@@ -1,3 +1,7 @@
+import { shotsIn, type Shot } from "./shots";
+
+const shot = shotsIn("/screenshots/automations");
+
 export interface Workflow {
   tool: string;
   title: string;
@@ -5,6 +9,7 @@ export interface Workflow {
   problem: string;
   stack: string;
   status: string;
+  shots: Shot[];
 }
 
 export interface Certification {
@@ -12,6 +17,7 @@ export interface Certification {
   issuer: string;
   date: string;
   scope: string;
+  links?: { label: string; href: string; ariaLabel: string }[];
 }
 
 export const automationIntro =
@@ -27,6 +33,44 @@ export const workflows: Workflow[] = [
       "Each booking needed four manual steps: reading the request, recording the customer's details, adding a calendar entry and typing a confirmation email.",
     stack: "Zapier Forms \u00b7 Zapier Tables \u00b7 Google Calendar \u00b7 Gmail",
     status: "Tested end to end on 8 December 2026. Results on real bookings have not been measured yet.",
+    shots: [
+      shot(
+        "zapier-intake-booking-branches.jpg",
+        "The Zap and its branches",
+        "Zap editor showing the intake and booking workflow splitting into branches depending on whether the submission is valid.",
+        "lead",
+      ),
+      shot(
+        "zapier-booking-form.jpg",
+        "Booking form",
+        "Zapier booking form with fields for customer name, email, phone, service type, device, issue description and preferred date and time.",
+      ),
+      shot(
+        "zapier-intake-booking-trigger-and-validation.jpg",
+        "Trigger and validation",
+        "Zap editor showing the form submission trigger and the validation step at the top of the workflow.",
+      ),
+      shot(
+        "zapier-intake-booking-calendar-email-confirm.jpg",
+        "Calendar and confirmation email",
+        "Zap editor showing the Google Calendar event and confirmation email steps.",
+      ),
+      shot(
+        "zapier-intake-booking-successful-run.jpg",
+        "Successful run",
+        "Zapier run history showing a successful run of the intake and booking Zap.",
+      ),
+      shot(
+        "zapier-service-bookings-table-details.jpg",
+        "Bookings table",
+        "Zapier Tables Service Bookings table with one test customer record. The email and phone are masked.",
+      ),
+      shot(
+        "zapier-service-bookings-table-status.jpg",
+        "Status column",
+        "Service Bookings table scrolled to the status column.",
+      ),
+    ],
   },
   {
     tool: "Make",
@@ -38,6 +82,29 @@ export const workflows: Workflow[] = [
     stack: "Make \u00b7 Google Sheets \u00b7 Gmail",
     status:
       "Tested on 8 December 2026 with two sample records: the Completed job was emailed and logged, and the In Progress job was skipped. The retry after a failed send has not been tested.",
+    shots: [
+      shot(
+        "make-follow-up-scenario-diagram.jpg",
+        "The scenario",
+        "Make scenario for follow-up and review requests: Google Sheets search rows, Gmail send an email and Google Sheets update a row, with a skip route.",
+        "lead",
+      ),
+      shot(
+        "make-follow-up-scenario-schedule-and-routes.jpg",
+        "Schedule and routes",
+        "The Make scenario with its schedule and routing settings.",
+      ),
+      shot(
+        "make-search-rows-filter.jpg",
+        "Search rows filter",
+        "Make Google Sheets Search Rows module with its filter conditions open.",
+      ),
+      shot(
+        "make-gmail-email-template.jpg",
+        "Email template",
+        "Make Gmail module showing the thank-you email template with the customer's name and service filled in from the sheet, and a Facebook review link.",
+      ),
+    ],
   },
   {
     tool: "n8n",
@@ -50,6 +117,29 @@ export const workflows: Workflow[] = [
       "n8n (self-hosted in Docker) \u00b7 Google Gemini \u00b7 Google Sheets \u00b7 Gmail \u00b7 Facebook Graph API \u00b7 Instagram Graph API",
     status:
       "Approve and reject paths tested in December 2026 using unpublished test posts. The Monday schedule, the failed-post path and a live Instagram publish have not been run.",
+    shots: [
+      shot(
+        "n8n-social-pipeline-workflow-overview.jpg",
+        "The workflow",
+        "n8n Social Content Pipeline canvas, from a Monday schedule through Gemini drafting and email approval to Facebook and Instagram publishing and a Google Sheets log.",
+        "lead",
+      ),
+      shot(
+        "n8n-gemini-drafting-prompt.jpg",
+        "Drafting prompt",
+        "n8n execution view showing the prompt sent to Google Gemini to draft the posts.",
+      ),
+      shot(
+        "n8n-social-pipeline-execution-approved-path.png",
+        "Run: approved path",
+        "n8n execution of the pipeline where the draft was approved.",
+      ),
+      shot(
+        "n8n-social-pipeline-execution-rejected-path.png",
+        "Run: rejected path",
+        "n8n execution of the pipeline where the draft was rejected.",
+      ),
+    ],
   },
   {
     tool: "GoHighLevel",
@@ -61,10 +151,29 @@ export const workflows: Workflow[] = [
     stack: "GoHighLevel \u00b7 Gmail \u00b7 Facebook Page reviews",
     status:
       "Built 9\u201312 December 2026 on a 14-day free trial: nine workflows built, seven tested end to end, three published. The trial has ended, so the workflows no longer run; the written spec is kept for a rebuild in n8n. No real customer has used it.",
+    shots: [],
   },
 ];
 
 export const certifications: Certification[] = [
+  {
+    title: "Claude Code in action",
+    issuer: "Claude Academy",
+    date: "19 December 2026",
+    scope: "A course completion badge from Claude Academy.",
+    links: [
+      {
+        label: "Verify the badge",
+        href: "https://academy.claude.com/verify/e141071d02c1bc07c829bc89e8aa90c1",
+        ariaLabel: "Verify the Claude Code in action badge on Claude Academy in a new tab",
+      },
+      {
+        label: "Open the PDF",
+        href: "/certifications/claude-academy-badge-claude-code-in-action.pdf",
+        ariaLabel: "Open the Claude Code in action badge as a PDF in a new tab",
+      },
+    ],
+  },
   {
     title: "DevNet Associate",
     issuer: "Cisco Networking Academy \u00b7 AMA Computer University",
@@ -82,7 +191,7 @@ export const certifications: Certification[] = [
 ];
 
 export const certificationNote =
-  "Both are student-level certificates of course completion issued by Cisco Networking Academy, not proctored exam certifications.";
+  "The two Cisco items are student-level certificates of course completion, not proctored exam certifications. The Claude Academy item is a course completion badge.";
 
 export const automationTools = [
   "Zapier",

@@ -1,176 +1,213 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import ContactLink from "../components/ContactLink.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import SkillGroup from "../components/SkillGroup.astro";
 import { projects } from "../data/projects";
 import { skillGroups } from "../data/skills";
+
+const heroProject = projects[0];
+const methodSteps = ["Understand", "Build", "Troubleshoot", "Refine"];
+
+const beyond = [
+  {
+    href: "/automations",
+    title: "Automations",
+    text: "Zapier, Make and n8n workflows for bookings, follow-ups and social posts, with what has and has not been tested.",
+    image: "/screenshots/automations/make-follow-up-scenario-diagram.jpg",
+    position: "38% 22%",
+  },
+  {
+    href: "/administrative-work",
+    title: "Administrative work samples",
+    text: "Simulated work for a fictional client: email, calendar, research, task tracking, reports and travel.",
+    image: "/screenshots/admin or executive VA samples/06-project-and-task-tracker.jpg",
+    position: "top left",
+  },
+  {
+    href: "/freelance",
+    title: "Freelance business",
+    text: "Di Ba I.T Ka, my computer services business: repairs, upgrades, technical support and digicam services.",
+    image: "/screenshots/business/brand-logo.jpg",
+    position: "center",
+  },
+];
 ---
 
-<Layout
-  title="Ralph Jerome T. Yu — Web Developer Portfolio"
-  description="Web developer portfolio of Ralph Jerome T. Yu, featuring practical web projects and clear, useful digital experiences."
->
-  <section id="home" aria-labelledby="home-heading" class="hero-technical scroll-mt-28 border-b border-[var(--color-border)]">
-    <div class="relative z-10 mx-auto grid min-h-[calc(100vh-9rem)] max-w-6xl items-center gap-10 px-[var(--space-page-x)] py-[var(--space-section-y)] sm:px-6 lg:grid-cols-[minmax(0,1fr)_9rem] lg:px-8 lg:py-28">
-      <div class="hero-copy max-w-5xl">
-        <p class="hero-label"><span>00</span> / portfolio.ts</p>
-        <h1 id="home-heading" class="mt-6 max-w-5xl text-5xl font-extrabold leading-none tracking-normal text-[var(--color-text-primary)] sm:text-7xl lg:text-8xl xl:text-9xl">
-          Ralph <br class="sm:hidden" />Jerome
-          <span class="block">T. Yu</span>
-        </h1>
-        <p class="mt-6 text-xl font-semibold text-[var(--color-text-secondary)] sm:text-2xl lg:text-3xl">
-          Web Developer
-        </p>
-        <p class="mt-6 max-w-2xl text-lg leading-8 text-[var(--color-text-secondary)]">
-          My work sits between structure and expression—building web experiences that are useful, considered, and clear.
-        </p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <a
-            href="#projects"
-            class="inline-flex items-center justify-center rounded-md bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-[var(--color-accent-foreground)] transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
-          >
-            View Projects
-          </a>
-          <a
-            href="#contact"
-            class="inline-flex min-h-11 items-center justify-center px-2 py-3 text-sm font-semibold text-[var(--color-text-secondary)] underline-offset-4 transition hover:text-[var(--color-accent)] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent)] sm:px-3"
-          >
-            Contact Ralph
-          </a>
+<Layout>
+  <section id="home" aria-labelledby="home-heading" class="field hero">
+    <div class="wrap">
+      <h1 id="home-heading" class="hero__name">
+        <span class="hero__line">Ralph<br class="hero__br" /> Jerome</span>
+        <span class="hero__line">T. Yu</span>
+      </h1>
+
+      <div class="hero__lede">
+        <div>
+          <p class="hero__role">Web Developer</p>
+          <p class="hero__intro">
+            My work sits between structure and expression&mdash;building web experiences that are useful, considered, and clear.
+          </p>
+        </div>
+        <div class="hero__actions">
+          <a href="#projects" class="btn btn--on-field">View Projects</a>
+          <a href="#contact" class="link">Contact Ralph</a>
           <a
             href="/ralph-yu-resume.pdf"
             download="ralph-yu-resume.pdf"
-            aria-label="Download Ralph Jerome T. Yu's resume as a PDF"
-            class="inline-flex min-h-11 items-center justify-center px-2 py-3 text-sm font-semibold text-[var(--color-text-secondary)] underline-offset-4 transition hover:text-[var(--color-accent)] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent)] sm:px-3"
+            class="link"
+            aria-label="Resume / PDF: download Ralph Jerome T. Yu's resume"
           >
             Resume / PDF
           </a>
         </div>
       </div>
 
-      <div class="hero-signature" aria-hidden="true">RY</div>
+      <figure class="mat hero__media">
+        <Image
+          src={heroProject.image.src}
+          alt={heroProject.image.alt}
+          widths={[640, 960, 1400, 1900]}
+          sizes="(min-width: 1184px) 1152px, 92vw"
+          format="webp"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <figcaption>{heroProject.title}</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section id="about" aria-labelledby="about-heading" class="scroll-mt-28 bg-[var(--color-surface)]">
-    <div class="mx-auto grid max-w-6xl gap-8 px-[var(--space-page-x)] py-16 sm:px-6 sm:py-[var(--space-section-y)] md:gap-10 lg:grid-cols-[minmax(8rem,0.34fr)_minmax(0,0.66fr)] lg:px-8">
-      <p class="font-mono text-xs font-semibold leading-6 tracking-[0.08em] text-[var(--color-accent)] sm:text-sm lg:pt-2">
-        01 / About
-      </p>
+  <section id="about" aria-labelledby="about-heading" class="section section--after-overlap">
+    <div class="wrap about">
+      <h2 id="about-heading" class="h2 about__title">I start with the problem, then build outward.</h2>
 
-      <div class="max-w-3xl">
-        <h2 id="about-heading" class="text-4xl font-extrabold leading-tight tracking-normal text-[var(--color-text-primary)] sm:text-5xl lg:text-6xl">
-          I start with the problem, then build outward.
-        </h2>
-        <div class="mt-8 max-w-2xl space-y-5 text-base leading-8 text-[var(--color-text-secondary)] sm:text-lg sm:leading-9">
-          <p>
-            I&rsquo;m most interested in projects that make a process easier to follow or information easier to find.
-            The web applications I build usually begin with a real workflow&mdash;something that needs to be
-            organized, explained, or made easier to use.
-          </p>
-          <p>
-            I learn through the work itself: building a first version, troubleshooting what does not hold together,
-            and refining the result. That process connects my interest in web development with practical technical
-            problem solving, while keeping an eye on both how a system functions and how a person experiences it.
-          </p>
-        </div>
-        <div class="mt-8 h-px w-full max-w-2xl bg-[var(--color-technical-line)]" aria-hidden="true"></div>
-        <p class="mt-5 max-w-2xl font-mono text-xs font-semibold leading-6 tracking-[0.08em] text-[var(--color-text-secondary)] sm:text-sm">
-          WORKING METHOD / understand &rarr; build &rarr; troubleshoot &rarr; refine
+      <div class="about__body">
+        <p>
+          I&rsquo;m most interested in projects that make a process easier to follow or information easier to find.
+          The web applications I build usually begin with a real workflow&mdash;something that needs to be
+          organized, explained, or made easier to use.
         </p>
+        <p>
+          I learn through the work itself: building a first version, troubleshooting what does not hold together,
+          and refining the result. That process connects my interest in web development with practical technical
+          problem solving, while keeping an eye on both how a system functions and how a person experiences it.
+        </p>
+      </div>
+
+      <div class="method">
+        <h3 class="method__title">Working method</h3>
+        <ol class="method__list">
+          {
+            methodSteps.map((step, index) => (
+              <li class="method__item">
+                <span class="method__num" aria-hidden="true">
+                  {index + 1}
+                </span>
+                <span class="method__step">{step}</span>
+              </li>
+            ))
+          }
+        </ol>
       </div>
     </div>
   </section>
 
-  <section id="skills" aria-labelledby="skills-heading" class="scroll-mt-28">
-    <div class="mx-auto max-w-6xl px-[var(--space-page-x)] py-[var(--space-section-y)] sm:px-6 lg:px-8">
-      <div class="grid gap-5 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8 lg:grid-cols-[14rem_minmax(0,1fr)]">
-        <p class="font-mono text-xs font-semibold leading-6 tracking-[0.08em] text-[var(--color-accent)] sm:text-sm">
-          02 / Skills
+  <section id="skills" aria-labelledby="skills-heading" class="section section--mist">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="skills-heading" class="h2">A technical toolkit for building working systems.</h2>
+        <p class="lede">
+          Languages, interface tools, data services, and deployment tools organized by their role in the build process.
         </p>
-
-        <div class="max-w-3xl">
-          <h2 id="skills-heading" class="text-4xl font-extrabold leading-tight tracking-normal text-[var(--color-text-primary)] sm:text-5xl lg:text-6xl">
-            A technical toolkit for building working systems.
-          </h2>
-          <p class="mt-6 max-w-2xl text-base leading-8 text-[var(--color-text-secondary)] sm:text-lg sm:leading-9">
-            Languages, interface tools, data services, and deployment tools organized by their role in the build process.
-          </p>
-        </div>
       </div>
 
-      <div class="mt-10">
+      <div class="skills-grid">
         {skillGroups.map((group) => <SkillGroup group={group} />)}
       </div>
     </div>
   </section>
 
-  <section id="projects" aria-labelledby="projects-heading" class="scroll-mt-28">
-    <div class="mx-auto max-w-6xl px-[var(--space-page-x)] py-[var(--space-section-y)] sm:px-6 lg:px-8">
-      <div class="grid gap-5 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8 lg:grid-cols-[14rem_minmax(0,1fr)]">
-        <p class="font-mono text-xs font-semibold leading-6 tracking-[0.08em] text-[var(--color-accent)] sm:text-sm">
-          03 / Projects
+  <section id="projects" aria-labelledby="projects-heading" class="section">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="projects-heading" class="h2">Selected work shaped around real workflows.</h2>
+        <p class="lede">
+          Two web projects built around practical needs: managing resort bookings and making school lost-and-found information easier to organize.
         </p>
-
-        <div class="max-w-3xl">
-          <h2 id="projects-heading" class="text-4xl font-extrabold leading-tight tracking-normal text-[var(--color-text-primary)] sm:text-5xl lg:text-6xl">
-            Selected work shaped around real workflows.
-          </h2>
-          <p class="mt-6 max-w-2xl text-base leading-8 text-[var(--color-text-secondary)] sm:text-lg sm:leading-9">
-            Two web projects built around practical needs: managing resort bookings and making school lost-and-found information easier to organize.
-          </p>
-        </div>
       </div>
 
-      <div class="mt-12 space-y-12 sm:mt-16 sm:space-y-16">
+      <div class="work">
+        {projects.map((project, index) => <ProjectCard project={project} flip={index % 2 === 1} />)}
+      </div>
+    </div>
+  </section>
+
+  <section id="beyond" aria-labelledby="beyond-heading" class="section section--mist">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="beyond-heading" class="h2">Beyond web development.</h2>
+        <p class="lede">
+          Workflow automations, simulated administrative work samples and a freelance computer services business, each with its own page.
+        </p>
+      </div>
+
+      <div class="beyond">
         {
-          projects.map((project, index) => (
-            <>
-              {index > 0 && <div class="h-px w-full bg-[var(--color-technical-line)]" aria-hidden="true"></div>}
-              <ProjectCard project={project} />
-            </>
+          beyond.map((item) => (
+            <div class="beyond__item">
+              <div class="beyond__media" style={`--pos: ${item.position};`}>
+                <img src={encodeURI(item.image)} alt="" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="beyond__title">
+                <a href={item.href} class="beyond__link">
+                  {item.title}
+                </a>
+              </h3>
+              <p class="beyond__text">{item.text}</p>
+            </div>
           ))
         }
       </div>
     </div>
   </section>
 
-  <section id="contact" aria-labelledby="contact-heading" class="scroll-mt-28 bg-[var(--color-surface)]">
-    <div class="mx-auto max-w-6xl px-[var(--space-page-x)] py-[var(--space-section-y)] sm:px-6 lg:px-8">
-      <div class="grid gap-5 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8 lg:grid-cols-[14rem_minmax(0,1fr)]">
-        <p class="font-mono text-xs font-semibold leading-6 tracking-[0.08em] text-[var(--color-accent)] sm:text-sm">
-          04 / Contact
+  <section id="contact" aria-labelledby="contact-heading" class="section on-ink">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="contact-heading" class="h2">Get in touch with Ralph.</h2>
+        <p class="lede">
+          For recruiter conversations, client inquiries, or tech support opportunities, use the links below.
         </p>
-
-        <div class="max-w-3xl">
-          <h2 id="contact-heading" class="text-4xl font-extrabold leading-tight tracking-normal text-[var(--color-text-primary)] sm:text-5xl lg:text-6xl">
-            Get in touch with Ralph.
-          </h2>
-          <p class="mt-6 max-w-2xl text-base leading-8 text-[var(--color-text-secondary)] sm:text-lg sm:leading-9">
-            For recruiter conversations, client inquiries, or tech support opportunities, use the links below.
-          </p>
-        </div>
       </div>
 
-      <div class="contact-index mt-10 grid gap-x-10 md:grid-cols-2">
-        <ContactLink href="mailto:yuralphjerome@gmail.com" label="Email" value="yuralphjerome@gmail.com" />
-        <ContactLink href="tel:09994408356" label="Phone" value="0999-440-8356" />
-        <ContactLink
-          href="https://github.com/lts-razz"
-          label="GitHub"
-          value="github.com/lts-razz"
-          ariaLabel="Visit Ralph Jerome T. Yu on GitHub"
-          external
-        />
-        <ContactLink
-          href="https://www.facebook.com/DiBaITKa"
-          label="Freelance Business"
-          value="facebook.com/DiBaITKa"
-          ariaLabel="Visit Ralph Jerome T. Yu's freelance business page"
-          external
-        />
-      </div>
+      <ul class="contact-rows">
+        <li>
+          <ContactLink href="mailto:yuralphjerome@gmail.com" label="Email" value="yuralphjerome@gmail.com" />
+        </li>
+        <li>
+          <ContactLink href="tel:09994408356" label="Phone" value="0999-440-8356" />
+        </li>
+        <li>
+          <ContactLink
+            href="https://github.com/lts-razz"
+            label="GitHub"
+            value="github.com/lts-razz"
+            ariaLabel="Visit Ralph Jerome T. Yu on GitHub"
+            external
+          />
+        </li>
+        <li>
+          <ContactLink
+            href="https://www.facebook.com/DiBaITKa"
+            label="Freelance Business"
+            value="facebook.com/DiBaITKa"
+            ariaLabel="Visit Ralph Jerome T. Yu's freelance business page"
+            external
+          />
+        </li>
+      </ul>
     </div>
   </section>
 </Layout>

@@ -1,43 +1,42 @@
 ---
+import type { Shot } from "../data/shots";
+import { publicImageSize } from "../lib/image-size";
+
 interface Jump {
   href: string;
   label: string;
 }
 
 interface Props {
-  marker: string;
   title: string;
   intro: string;
   jumps?: Jump[];
+  media?: {
+    shot: Shot;
+    /** CSS aspect-ratio for the framed crop, for example "1 / 1". */
+    ratio?: string;
+    /** CSS object-position for the crop. */
+    position?: string;
+  };
 }
 
-const { marker, title, intro, jumps = [] } = Astro.props;
+const { title, intro, jumps = [], media } = Astro.props;
+const mediaSrc = media ? encodeURI(media.shot.src) : undefined;
+const mediaSize = media ? publicImageSize(media.shot.src) : undefined;
 ---
 
-<header class="py-[var(--space-section-y)] sm:py-24">
-  <div class="grid gap-5 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8 lg:grid-cols-[14rem_minmax(0,1fr)]">
-    <p class="font-mono text-xs font-semibold leading-6 tracking-[0.08em] text-[var(--color-accent)] sm:text-sm">
-      {marker}
-    </p>
-
-    <div class="max-w-3xl">
-      <h1 class="text-4xl font-extrabold leading-tight tracking-normal text-[var(--color-text-primary)] sm:text-5xl lg:text-6xl">
-        {title}
-      </h1>
-      <p class="mt-6 max-w-2xl text-base leading-8 text-[var(--color-text-secondary)] sm:text-lg sm:leading-9">
-        {intro}
-      </p>
-
+<section class="field page-hero" aria-labelledby="page-title">
+  <div class="wrap page-hero__grid">
+    <div>
+      <h1 id="page-title" class="page-hero__title">{title}</h1>
+      <p class="page-hero__intro">{intro}</p>
       {
         jumps.length > 0 && (
-          <nav aria-label="On this page" class="mt-8">
-            <ul class="flex flex-wrap gap-x-5 gap-y-1">
+          <nav aria-label="On this page">
+            <ul class="jumps">
               {jumps.map((jump) => (
                 <li>
-                  <a
-                    href={jump.href}
-                    class="inline-flex min-h-11 items-center font-mono text-xs font-semibold tracking-[0.08em] text-[var(--color-accent)] underline-offset-4 hover:underline sm:text-sm"
-                  >
+                  <a class="link" href={jump.href}>
                     {jump.label}
                   </a>
                 </li>
@@ -47,5 +46,24 @@ const { marker, title, intro, jumps = [] } = Astro.props;
         )
       }
     </div>
+
+    {
+      media && (
+        <figure
+          class="mat page-hero__media"
+          style={`--ratio: ${media.ratio ?? "4 / 3"}; --pos: ${media.position ?? "top left"};`}
+        >
+          <img
+            src={mediaSrc}
+            alt={media.shot.alt}
+            width={mediaSize?.width}
+            height={mediaSize?.height}
+            fetchpriority="high"
+            decoding="async"
+          />
+          <figcaption>{media.shot.caption}</figcaption>
+        </figure>
+      )
+    }
   </div>
-</header>
+</section>

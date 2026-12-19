@@ -1,6 +1,8 @@
+import type { ImageMetadata } from "astro";
+import woodberryPreview from "../assets/projects/woodberry-preview.png";
+import lostAndFoundPreview from "../assets/projects/lost-and-found-preview.png";
+
 export interface Project {
-  marker: string;
-  type: string;
   title: string;
   role: string;
   contributionAreas?: string;
@@ -9,10 +11,8 @@ export interface Project {
   technologies: string;
   integrations?: string;
   image: {
-    src: string;
+    src: ImageMetadata;
     alt: string;
-    width: number;
-    height: number;
   };
   repositoryUrl: string;
   liveUrl: string;
@@ -20,8 +20,6 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    marker: "01",
-    type: "Selected work",
     title: "Woodberry Resort and Events Booking and Management System",
     role: "Lead developer \u00b7 Team project of 3",
     contributionAreas: "Front-end UI/UX \u00b7 Documentation \u00b7 Sales forecasting",
@@ -31,17 +29,13 @@ export const projects: Project[] = [
     technologies: "Astro \u00b7 TypeScript \u00b7 Tailwind CSS \u00b7 Supabase \u00b7 Zod \u00b7 Vercel",
     integrations: "PayMongo \u00b7 Brevo \u00b7 Termux-based SMS notifications",
     image: {
-      src: "/projects/woodberry-preview.png",
+      src: woodberryPreview,
       alt: "Preview of the Woodberry Resort and Events Booking and Management System interface",
-      width: 1906,
-      height: 1079,
     },
     repositoryUrl: "https://github.com/lts-razz/capstone-clone",
     liveUrl: "https://capstone-clone-tan.vercel.app/",
   },
   {
-    marker: "02",
-    type: "Selected work",
     title: "Lost and Found Website for Local Schools",
     role: "Sole developer",
     description:
@@ -49,10 +43,8 @@ export const projects: Project[] = [
     supportingAreas: "Listings / Filtering / Item details / Admin posting",
     technologies: "Astro \u00b7 React \u00b7 JavaScript/JSX \u00b7 Tailwind CSS \u00b7 Supabase \u00b7 Vercel",
     image: {
-      src: "/projects/lost-and-found-preview.png",
+      src: lostAndFoundPreview,
       alt: "Preview of the Lost and Found Website for Local Schools interface",
-      width: 1903,
-      height: 1079,
     },
     repositoryUrl: "https://github.com/lts-razz/Lost-and-Found-Website",
     liveUrl: "https://lost-and-found-website-azure.vercel.app/",

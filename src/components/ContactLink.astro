@@ -12,11 +12,11 @@ const { href, label, value, external = false, ariaLabel } = Astro.props;
 
 <a
   href={href}
-  class="contact-link"
+  class="contact-row"
   target={external ? "_blank" : undefined}
   rel={external ? "noopener noreferrer" : undefined}
   aria-label={ariaLabel}
 >
-  <span class="contact-link__label">{label}</span>
-  <span class="contact-link__value">{value}</span>
+  <span class="contact-row__label">{label}</span>
+  <span class="contact-row__value">{value}</span>
 </a>

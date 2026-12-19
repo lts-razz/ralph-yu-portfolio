@@ -1,14 +1,15 @@
 ---
+import { Image } from "astro:assets";
 import type { Project } from "../data/projects";
 
 interface Props {
   project: Project;
+  /** Put the screenshot on the left on wide screens. */
+  flip?: boolean;
 }
 
-const { project } = Astro.props;
+const { project, flip = false } = Astro.props;
 const {
-  marker,
-  type,
   title,
   role,
   contributionAreas,
@@ -20,28 +21,27 @@ const {
   repositoryUrl,
   liveUrl,
 } = project;
-const isReversed = marker === "02";
 ---
 
-<article class:list={["project-band", { "project-band--reverse": isReversed }]}>
-  <div class="project-band__intro">
-    <p class="font-mono text-xs font-semibold leading-6 tracking-[0.08em] text-[var(--color-accent)] sm:text-sm">
-      {marker} / {type}
-    </p>
-    <h3 class="mt-3 text-3xl font-extrabold leading-tight tracking-normal text-[var(--color-text-primary)] sm:text-4xl">
-      {title}
-    </h3>
-    <p class="mt-5 text-base leading-8 text-[var(--color-text-secondary)] sm:text-lg sm:leading-9">
-      {description}
-    </p>
+<article class:list={["project", { "project--flip": flip }]}>
+  <div class="project__intro">
+    <h3 class="project__title">{title}</h3>
+    <p class="project__desc">{description}</p>
   </div>
 
-  <figure class="project-band__media">
-    <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+  <figure class="mat project__media">
+    <Image
+      src={image.src}
+      alt={image.alt}
+      widths={[640, 960, 1400]}
+      sizes="(min-width: 1024px) 760px, 92vw"
+      format="webp"
+      loading="lazy"
+    />
   </figure>
 
-  <div class="project-band__details">
-    <dl>
+  <div class="project__details">
+    <dl class="facts">
       <div>
         <dt>Role</dt>
         <dd>{role}</dd>
@@ -73,10 +73,10 @@ const isReversed = marker === "02";
     </dl>
   </div>
 
-  <div class="project-band__actions">
+  <div class="project__actions">
     <a
       href={liveUrl}
-      class="project-band__primary inline-flex min-h-11 items-center justify-center rounded-md bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-[var(--color-accent-foreground)] transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+      class="btn btn--solid"
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`View live project for ${title}`}
@@ -85,7 +85,7 @@ const isReversed = marker === "02";
     </a>
     <a
       href={repositoryUrl}
-      class="project-band__secondary inline-flex min-h-11 items-center justify-center px-1 py-3 text-sm font-semibold text-[var(--color-accent)] underline-offset-4 transition hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent)]"
+      class="link text-[var(--accent)]"
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`View source for ${title}`}
