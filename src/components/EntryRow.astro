@@ -1,0 +1,49 @@
+---
+interface Detail {
+  label: string;
+  value: string;
+}
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  summary: string;
+  details?: Detail[];
+  image?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
+}
+
+const { eyebrow, title, summary, details = [], image } = Astro.props;
+---
+
+<article class="entry-row">
+  <div class="min-w-0">
+    {eyebrow && <p class="font-mono text-xs font-semibold leading-6 tracking-[0.08em] text-[var(--color-accent)]">{eyebrow}</p>}
+    <h3 class="mt-1 text-xl font-extrabold leading-snug tracking-normal text-[var(--color-text-primary)] sm:text-2xl">{title}</h3>
+    <p class="mt-3 text-base leading-8 text-[var(--color-text-secondary)]">{summary}</p>
+    {
+      image && (
+        <figure class="entry-row__media">
+          <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+        </figure>
+      )
+    }
+  </div>
+
+  {
+    details.length > 0 && (
+      <dl class="detail-list min-w-0">
+        {details.map((detail) => (
+          <div>
+            <dt>{detail.label}</dt>
+            <dd>{detail.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )
+  }
+</article>

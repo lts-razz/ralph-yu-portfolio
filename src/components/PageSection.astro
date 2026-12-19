@@ -1,0 +1,35 @@
+---
+interface Props {
+  id: string;
+  marker: string;
+  title: string;
+  intro?: string;
+}
+
+const { id, marker, title, intro } = Astro.props;
+const headingId = `${id}-heading`;
+---
+
+<section id={id} aria-labelledby={headingId} class="scroll-mt-32 border-t border-[var(--color-border)] py-12 sm:py-16">
+  <div class="grid gap-5 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8 lg:grid-cols-[14rem_minmax(0,1fr)]">
+    <p class="font-mono text-xs font-semibold leading-6 tracking-[0.08em] text-[var(--color-accent)] sm:text-sm">
+      {marker}
+    </p>
+
+    <div class="min-w-0">
+      <h2 id={headingId} class="max-w-3xl text-3xl font-extrabold leading-tight tracking-normal text-[var(--color-text-primary)] sm:text-4xl">
+        {title}
+      </h2>
+      {
+        intro && (
+          <p class="mt-5 max-w-2xl text-base leading-8 text-[var(--color-text-secondary)] sm:text-lg sm:leading-9">
+            {intro}
+          </p>
+        )
+      }
+      <div class="mt-8">
+        <slot />
+      </div>
+    </div>
+  </div>
+</section>

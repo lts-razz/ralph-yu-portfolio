@@ -1,0 +1,84 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import PageSection from "../components/PageSection.astro";
+import EntryRow from "../components/EntryRow.astro";
+import { freelanceGraphics, freelanceIdentity, freelanceIntro, freelanceServices } from "../data/freelance";
+---
+
+<Layout
+  title="Freelance Business | Ralph Jerome T. Yu"
+  description="Di Ba I.T Ka, the freelance computer services business of Ralph Jerome T. Yu: computer and laptop repair, upgrades, technical support and digital camera sensor cleaning."
+>
+  <div class="mx-auto max-w-6xl px-[var(--space-page-x)] sm:px-6 lg:px-8">
+    <PageHeader
+      marker="Freelance business"
+      title="Di Ba I.T Ka."
+      intro={freelanceIntro}
+      jumps={[
+        { href: "#identity", label: "01 / Identity" },
+        { href: "#services", label: "02 / Services" },
+        { href: "#graphics", label: "03 / Graphics" },
+        { href: "#facebook", label: "04 / Facebook" },
+      ]}
+    />
+
+    <PageSection id="identity" marker="01 / Identity" title={freelanceIdentity.descriptor}>
+      <dl class="detail-list max-w-3xl">
+        <div>
+          <dt>Business</dt>
+          <dd>{freelanceIdentity.name}</dd>
+        </div>
+        <div>
+          <dt>About</dt>
+          <dd>{freelanceIdentity.summary}</dd>
+        </div>
+      </dl>
+    </PageSection>
+
+    <PageSection
+      id="services"
+      marker="02 / Services"
+      title="Support, repairs, upgrades and builds."
+      intro="Pricing is not listed here; ask through the Facebook Page."
+    >
+      <div>
+        {
+          freelanceServices.map((service, index) => (
+            <EntryRow
+              eyebrow={String(index + 1).padStart(2, "0")}
+              title={service.title}
+              summary={service.items}
+            />
+          ))
+        }
+      </div>
+    </PageSection>
+
+    <PageSection
+      id="graphics"
+      marker="03 / Graphics"
+      title="Posters and placards."
+      intro="Promotional graphics made for the business."
+    >
+      <div>
+        {freelanceGraphics.map((graphic) => <EntryRow title={graphic.title} summary={graphic.summary} image={graphic.image} />)}
+      </div>
+    </PageSection>
+
+    <PageSection id="facebook" marker="04 / Facebook" title="Message the Page.">
+      <p class="max-w-2xl text-base leading-8 text-[var(--color-text-secondary)] sm:text-lg sm:leading-9">
+        Inquiries, bookings and updates go through the Di Ba I.T Ka Facebook Page.
+      </p>
+      <a
+        href={freelanceIdentity.facebookUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Visit the Di Ba I.T Ka Facebook page in a new tab"
+        class="mt-6 inline-flex min-h-11 items-center justify-center rounded-md bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-[var(--color-accent-foreground)] transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+      >
+        {freelanceIdentity.facebookLabel}
+      </a>
+    </PageSection>
+  </div>
+</Layout>

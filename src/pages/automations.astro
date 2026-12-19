@@ -1,0 +1,113 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import PageSection from "../components/PageSection.astro";
+import EntryRow from "../components/EntryRow.astro";
+import {
+  automationIntro,
+  automationTools,
+  certificationNote,
+  certifications,
+  knownLimits,
+  workflows,
+} from "../data/automations";
+---
+
+<Layout
+  title="Automations | Ralph Jerome T. Yu"
+  description="Workflow automations by Ralph Jerome T. Yu built in Zapier, Make, n8n and GoHighLevel, with the problems they address, certifications and known limits."
+>
+  <div class="mx-auto max-w-6xl px-[var(--space-page-x)] sm:px-6 lg:px-8">
+    <PageHeader
+      marker="Automations"
+      title="Workflows that remove repeat work."
+      intro={automationIntro}
+      jumps={[
+        { href: "#workflows", label: "01 / Workflows" },
+        { href: "#necessity", label: "02 / Necessity" },
+        { href: "#certifications", label: "03 / Certifications" },
+        { href: "#tools", label: "04 / Tools and limits" },
+      ]}
+    />
+
+    <PageSection
+      id="workflows"
+      marker="01 / Workflows"
+      title="Four automations, built and tested."
+      intro="Each entry states what the workflow does and how far it has been tested."
+    >
+      <div>
+        {
+          workflows.map((workflow, index) => (
+            <EntryRow
+              eyebrow={`${String(index + 1).padStart(2, "0")} / ${workflow.tool}`}
+              title={workflow.title}
+              summary={workflow.summary}
+              details={[
+                { label: "Built with", value: workflow.stack },
+                { label: "Status", value: workflow.status },
+              ]}
+            />
+          ))
+        }
+      </div>
+    </PageSection>
+
+    <PageSection
+      id="necessity"
+      marker="02 / Necessity"
+      title="The problem each one answers."
+      intro="Each workflow started from a manual step that was slow, easy to forget or easy to get wrong."
+    >
+      <ul class="border-t border-[var(--color-technical-line)]">
+        {
+          workflows.map((workflow) => (
+            <li class="grid gap-1 border-b border-[var(--color-technical-line)] py-5 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-8">
+              <p class="font-mono text-xs font-semibold leading-6 tracking-[0.08em] text-[var(--color-accent)] sm:text-sm">
+                {workflow.tool} / {workflow.title}
+              </p>
+              <p class="text-base leading-8 text-[var(--color-text-secondary)]">{workflow.problem}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </PageSection>
+
+    <PageSection
+      id="certifications"
+      marker="03 / Certifications"
+      title="Coursework behind the automation work."
+      intro={certificationNote}
+    >
+      <div>
+        {
+          certifications.map((certification) => (
+            <EntryRow
+              eyebrow={certification.date}
+              title={certification.title}
+              summary={certification.scope}
+              details={[{ label: "Issued by", value: certification.issuer }]}
+            />
+          ))
+        }
+      </div>
+    </PageSection>
+
+    <PageSection id="tools" marker="04 / Tools and limits" title="What I used, and what is not finished.">
+      <div class="grid gap-10 md:grid-cols-2 md:gap-12">
+        <div>
+          <h3 class="font-mono text-xs font-semibold leading-6 tracking-[0.08em] text-[var(--color-accent)] sm:text-sm">Tools</h3>
+          <p class="mt-3 text-base leading-8 text-[var(--color-text-secondary)]">
+            {automationTools.join(" \u00b7 ")}
+          </p>
+        </div>
+        <div>
+          <h3 class="font-mono text-xs font-semibold leading-6 tracking-[0.08em] text-[var(--color-accent)] sm:text-sm">Known limits</h3>
+          <ul class="mt-3 space-y-3 text-base leading-8 text-[var(--color-text-secondary)]">
+            {knownLimits.map((limit) => <li>{limit}</li>)}
+          </ul>
+        </div>
+      </div>
+    </PageSection>
+  </div>
+</Layout>

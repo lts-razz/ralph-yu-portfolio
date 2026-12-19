@@ -1,0 +1,51 @@
+---
+interface Jump {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  marker: string;
+  title: string;
+  intro: string;
+  jumps?: Jump[];
+}
+
+const { marker, title, intro, jumps = [] } = Astro.props;
+---
+
+<header class="py-[var(--space-section-y)] sm:py-24">
+  <div class="grid gap-5 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8 lg:grid-cols-[14rem_minmax(0,1fr)]">
+    <p class="font-mono text-xs font-semibold leading-6 tracking-[0.08em] text-[var(--color-accent)] sm:text-sm">
+      {marker}
+    </p>
+
+    <div class="max-w-3xl">
+      <h1 class="text-4xl font-extrabold leading-tight tracking-normal text-[var(--color-text-primary)] sm:text-5xl lg:text-6xl">
+        {title}
+      </h1>
+      <p class="mt-6 max-w-2xl text-base leading-8 text-[var(--color-text-secondary)] sm:text-lg sm:leading-9">
+        {intro}
+      </p>
+
+      {
+        jumps.length > 0 && (
+          <nav aria-label="On this page" class="mt-8">
+            <ul class="flex flex-wrap gap-x-5 gap-y-1">
+              {jumps.map((jump) => (
+                <li>
+                  <a
+                    href={jump.href}
+                    class="inline-flex min-h-11 items-center font-mono text-xs font-semibold tracking-[0.08em] text-[var(--color-accent)] underline-offset-4 hover:underline sm:text-sm"
+                  >
+                    {jump.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
+    </div>
+  </div>
+</header>
