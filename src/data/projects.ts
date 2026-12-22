@@ -32,7 +32,7 @@ export const projects: Project[] = [
       src: woodberryPreview,
       alt: "Preview of the Woodberry Resort and Events Booking and Management System interface",
     },
-    repositoryUrl: "https://github.com/lts-razz/capstone-clone",
+    repositoryUrl: "https://github.com/lts-razz/woodberry-booking-system",
     liveUrl: "https://capstone-clone-tan.vercel.app/",
   },
   {
